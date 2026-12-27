@@ -1,8 +1,23 @@
-// GÖREV 2. Tarif: gorevler/2-harita.md
-// Bu dosya şu an yalnızca yer tutucudur. Bu klasöre istediğin kadar dosya ekleyebilirsin.
-import YapimAsamasinda from "@/bilesenler/YapimAsamasinda";
-import type { Durum } from "@/lib/trafik";
+"use client";
 
-export default function Harita(durum: Durum) {
-  return <YapimAsamasinda>Bir saat sonraki yoğunluk burada harita üzerinde görünecek.</YapimAsamasinda>;
+import dynamic from "next/dynamic";
+
+type HaritaProp = {
+  kavsak: string;
+  an: number;
+  hedef: number;
+  kavsakSec: (ad: string) => void;
+};
+
+const HaritaIci = dynamic(() => import("./HaritaIci"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-[360px] w-full items-center justify-center rounded-lg border border-cizgi bg-zemin text-sm text-soluk">
+      Harita yükleniyor...
+    </div>
+  ),
+});
+
+export default function Harita(durum: HaritaProp) {
+  return <HaritaIci durum={durum} />;
 }
